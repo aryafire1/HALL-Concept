@@ -5,9 +5,12 @@ using UnityEngine.Events;
 
 public class PhaseManager : MonoBehaviour
 {
+    public enum Phases {Onslaught, Fight, Chase, Puzzle, Transition, LastStand, Loop}
     [HideInInspector] public UnityEvent Event_Onslaught, Event_Fight, Event_Chase, Event_Puzzle, Event_Transition, Event_LastStand, Event_Loop;
     public bool puzzleDone;
 
+    //singleton
+    public static PhaseManager main;
     void Awake()
     {
         Event_Onslaught = new UnityEvent();
@@ -19,11 +22,10 @@ public class PhaseManager : MonoBehaviour
         Event_Loop = new UnityEvent();
 
         puzzleDone = false;
-    }
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        
+        if (main == null)
+        {
+            main = this;
+        }
     }
 }
