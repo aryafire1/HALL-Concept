@@ -1,11 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PhaseHandler : MonoBehaviour
 {
     // use manager enum phrases to refer to wanted object in phase list
     public GameObject[] phaseObjects;
+
+    [Header("Phase Timing")]
+    public float onslaughtTime;
+    public float fightTime, chaseTime, puzzleTime, transitionTime, standTime, loopTime;
+
+    [Header("Phase Locations")]
+    public Vector2 onslaughtPosition;
+    public Vector2 fightPosition, chasePosition, puzzlePosition, transitionPosition, standPosition, loopPosition;
 
     void Start()
     {
@@ -32,36 +41,53 @@ public class PhaseHandler : MonoBehaviour
     {
         HideAll();
         phaseObjects[(int)PhaseManager.Phases.Onslaught].SetActive(true);
+        StartCoroutine(PhaseTiming(onslaughtTime, PhaseManager.main.Event_Fight));
     }
     void Fight()
     {
         HideAll();
         phaseObjects[(int)PhaseManager.Phases.Fight].SetActive(true);
+        StartCoroutine(PhaseTiming(fightTime, PhaseManager.main.Event_Chase));
     }
     void Chase()
     {
         HideAll();
         phaseObjects[(int)PhaseManager.Phases.Chase].SetActive(true);
+        StartCoroutine(PhaseTiming(chaseTime, PhaseManager.main.Event_Puzzle));
     }
     void Puzzle()
     {
         HideAll();
         phaseObjects[(int)PhaseManager.Phases.Puzzle].SetActive(true);
+        StartCoroutine(PhaseTiming(puzzleTime, PhaseManager.main.Event_Transition));
     }
     void Transition()
     {
         HideAll();
         phaseObjects[(int)PhaseManager.Phases.Transition].SetActive(true);
+        StartCoroutine(PhaseTiming(transitionTime, PhaseManager.main.Event_LastStand));
     }
     void LastStand()
     {
         HideAll();
         phaseObjects[(int)PhaseManager.Phases.LastStand].SetActive(true);
+        StartCoroutine(PhaseTiming(standTime, PhaseManager.main.Event_Loop));
     }
     void Loop()
     {
         HideAll();
         phaseObjects[(int)PhaseManager.Phases.Loop].SetActive(true);
+        StartCoroutine(PhaseTiming(loopTime, PhaseManager.main.Event_Onslaught));
+    }
+
+    #endregion
+
+    #region Phase Timing
+
+    IEnumerator PhaseTiming(float seconds, UnityEvent nextPhase)
+    {
+        yield return new WaitForSeconds(seconds);
+        nextPhase?.Invoke();
     }
 
     #endregion
