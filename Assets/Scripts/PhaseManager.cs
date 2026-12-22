@@ -9,6 +9,8 @@ public class PhaseManager : MonoBehaviour
     [HideInInspector] public UnityEvent Event_Onslaught, Event_Fight, Event_Chase, Event_Puzzle, Event_Transition, Event_LastStand, Event_Loop;
     public bool puzzleDone;
 
+    [HideInInspector] public GameObject player;
+
     //singleton
     public static PhaseManager main;
     void Awake()
@@ -27,5 +29,7 @@ public class PhaseManager : MonoBehaviour
         {
             main = this;
         }
+
+        player = GameObject.FindGameObjectWithTag("Player");
     }
 }

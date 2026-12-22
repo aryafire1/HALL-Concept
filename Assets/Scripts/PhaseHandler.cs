@@ -25,6 +25,7 @@ public class PhaseHandler : MonoBehaviour
         PhaseManager.main.Event_Transition.AddListener(Transition);
         PhaseManager.main.Event_LastStand.AddListener(LastStand);
         PhaseManager.main.Event_Loop.AddListener(Loop);
+
     }
 
     void HideAll()
@@ -41,42 +42,49 @@ public class PhaseHandler : MonoBehaviour
     {
         HideAll();
         phaseObjects[(int)PhaseManager.Phases.Onslaught].SetActive(true);
+        PhaseManager.main.player.transform.position = onslaughtPosition;
         StartCoroutine(PhaseTiming(onslaughtTime, PhaseManager.main.Event_Fight));
     }
     void Fight()
     {
         HideAll();
         phaseObjects[(int)PhaseManager.Phases.Fight].SetActive(true);
+        PhaseManager.main.player.transform.position = fightPosition;
         StartCoroutine(PhaseTiming(fightTime, PhaseManager.main.Event_Chase));
     }
     void Chase()
     {
         HideAll();
         phaseObjects[(int)PhaseManager.Phases.Chase].SetActive(true);
+        PhaseManager.main.player.transform.position = chasePosition;
         StartCoroutine(PhaseTiming(chaseTime, PhaseManager.main.Event_Puzzle));
     }
     void Puzzle()
     {
         HideAll();
         phaseObjects[(int)PhaseManager.Phases.Puzzle].SetActive(true);
+        PhaseManager.main.player.transform.position = puzzlePosition;
         StartCoroutine(PhaseTiming(puzzleTime, PhaseManager.main.Event_Transition));
     }
     void Transition()
     {
         HideAll();
         phaseObjects[(int)PhaseManager.Phases.Transition].SetActive(true);
+        PhaseManager.main.player.transform.position = transitionPosition;
         StartCoroutine(PhaseTiming(transitionTime, PhaseManager.main.Event_LastStand));
     }
     void LastStand()
     {
         HideAll();
         phaseObjects[(int)PhaseManager.Phases.LastStand].SetActive(true);
+        PhaseManager.main.player.transform.position = standPosition;
         StartCoroutine(PhaseTiming(standTime, PhaseManager.main.Event_Loop));
     }
     void Loop()
     {
         HideAll();
         phaseObjects[(int)PhaseManager.Phases.Loop].SetActive(true);
+        PhaseManager.main.player.transform.position = loopPosition;
         StartCoroutine(PhaseTiming(loopTime, PhaseManager.main.Event_Onslaught));
     }
 
