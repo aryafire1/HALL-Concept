@@ -7,6 +7,8 @@ public class PhaseManager : MonoBehaviour
 {
     public enum Phases {Onslaught, Fight, Chase, Puzzle, Transition, LastStand, Loop}
     [HideInInspector] public UnityEvent Event_Onslaught, Event_Fight, Event_Chase, Event_Puzzle, Event_Transition, Event_LastStand, Event_Loop;
+    // Used for player interaction events
+    [HideInInspector] public UnityEvent Event_Interact;
     public bool puzzleDone;
 
     [HideInInspector] public GameObject player;
@@ -22,6 +24,7 @@ public class PhaseManager : MonoBehaviour
         Event_Transition = new UnityEvent();
         Event_LastStand = new UnityEvent();
         Event_Loop = new UnityEvent();
+        Event_Interact = new UnityEvent();
 
         puzzleDone = false;
 

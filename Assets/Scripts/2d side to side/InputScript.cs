@@ -16,7 +16,7 @@ public class InputScript : MonoBehaviour
 
     void Update()
     {
-        rb.velocity = new Vector3(direction * speed, rb.velocity.y, rb.velocity.z);
+        rb.velocity = new Vector2(direction * speed, rb.velocity.y);
     }
 
     void OnMove(InputValue value)
@@ -30,12 +30,17 @@ public class InputScript : MonoBehaviour
 
     void OnJump(InputValue value)
     {
-        rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+        rb.AddForce(Vector2.up * jumpForce, ForceMode.Impulse);
     }
 
     void OnDash(InputValue value)
     {
         // teleports player rn fix later
-        rb.AddForce(dashForce * dashDirection * Vector3.right, ForceMode.Impulse);
+        rb.AddForce(dashForce * dashDirection * Vector2.right, ForceMode.Impulse);
+    }
+
+    void OnInteract(InputValue value)
+    {
+        PhaseManager.main.Event_Interact?.Invoke();
     }
 }
